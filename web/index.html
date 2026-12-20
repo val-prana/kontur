@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Студия «Контур» — личный кабинет</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="training">Учебный проект · только вымышленные данные · работает на этом компьютере</div>
+<header>
+  <a class="brand" href="/">Контур <span>студия цифровых проектов</span></a>
+  <div id="identity"></div>
+  <button id="logout" type="button" hidden>Выйти</button>
+</header>
+<main>
+  <div id="notice" role="status" aria-live="polite"></div>
+
+  <section id="checking-view">
+    <p class="kicker">ЛИЧНЫЙ КАБИНЕТ</p>
+    <h1 id="checking-title">Проверяем сеанс…</h1>
+    <p id="checking-text" class="lead">Подождите немного.</p>
+    <p id="checking-error" class="error" role="alert"></p>
+    <button id="retry-check" type="button" class="primary" hidden>Повторить</button>
+  </section>
+
+  <section id="auth-view" hidden>
+    <div class="login">
+      <p class="kicker">ЛИЧНЫЙ КАБИНЕТ / УЧЕБНЫЙ ПОРТАЛ</p>
+      <h1>Ваши проекты.<br>Один спокойный кабинет.</h1>
+      <p class="lead">Войдите, чтобы вернуться к своим задачам.</p>
+
+      <form id="login-form" novalidate>
+        <h2>Вход</h2>
+        <label for="login">Логин</label>
+        <input id="login" name="login" autocomplete="username" maxlength="80" required aria-describedby="login-hint login-error">
+        <span id="login-hint" class="hint">Например, client-a. Пароль вы задали при первом запуске сервера.</span>
+        <p id="login-error" class="error" role="alert"></p>
+
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required aria-describedby="password-error">
+        <p id="password-error" class="error" role="alert"></p>
+
+        <p id="login-form-error" class="error" role="alert"></p>
+        <button class="primary" type="submit" id="login-submit">Войти</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="dashboard" hidden>
+    <div class="heading">
+      <div>
+        <p class="kicker">ЛИЧНЫЙ КАБИНЕТ</p>
+        <h1 id="dash-title" tabindex="-1">Мои заявки</h1>
+        <p class="lead">Вы вошли как <strong id="user-label"></strong>.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="new-request">Новая заявка</button>
+        <button type="button" id="refresh">Обновить</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <aside>
+        <label for="filter">Показать заявки</label>
+        <select id="filter">
+          <option value="">Все статусы</option>
+          <option value="new">Новая</option>
+          <option value="in_progress">В работе</option>
+          <option value="done">Готово</option>
+        </select>
+        <p id="list-state" role="status" aria-live="polite"></p>
+        <div id="request-list" aria-label="Список моих заявок"></div>
+      </aside>
+
+      <div class="detail-column">
+        <section id="create-panel" class="panel">
+          <h2>Новая заявка</h2>
+          <form id="create-form" novalidate>
+            <label for="title">Тема</label>
+            <input id="title" name="title" autocomplete="off" required aria-describedby="title-hint title-error">
+            <span id="title-hint" class="hint">От 3 до 80 символов</span>
+            <p id="title-error" class="error" role="alert"></p>
+
+            <label for="body">Описание</label>
+            <textarea id="body" name="body" rows="5" required aria-describedby="body-hint body-error"></textarea>
+            <span id="body-hint" class="hint">От 10 до 2000 символов</span>
+            <p id="body-error" class="error" role="alert"></p>
+
+            <p id="create-form-error" class="error" role="alert"></p>
+            <button class="primary" type="submit" id="create-submit">Сохранить заявку</button>
+          </form>
+        </section>
+
+        <section id="detail" class="panel" hidden>
+          <div class="heading">
+            <h2 id="detail-title" tabindex="-1"></h2>
+            <span id="detail-status" class="badge"></span>
+          </div>
+          <p id="detail-body" class="user-text"></p>
+          <p id="detail-meta" class="hint"></p>
+          <p id="detail-error" class="error" role="alert"></p>
+
+          <h3>История статусов</h3>
+          <ol id="history"></ol>
+
+          <h3>Переписка с оператором</h3>
+          <div id="messages"></div>
+          <form id="message-form" novalidate hidden>
+            <label for="text">Ваше сообщение</label>
+            <textarea id="text" name="text" rows="3" required aria-describedby="text-hint text-error"></textarea>
+            <span id="text-hint" class="hint">От 1 до 1000 символов</span>
+            <p id="text-error" class="error" role="alert"></p>
+            <p id="message-form-error" class="error" role="alert"></p>
+            <button class="primary" type="submit" id="message-submit">Отправить сообщение</button>
+          </form>
+          <p id="closed" class="hint" hidden>Заявка завершена. Переписка доступна для чтения.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Учебная студия «Контур» · вымышленные данные</footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+API ГОТОВОЙ ОСНОВЫ
+
+Запуск: python server.py. Адрес по умолчанию: http://127.0.0.1:8775
+Если порт занят: python server.py --port 8776. В браузере используйте 127.0.0.1:8776.
+Всегда открывайте сайт через сервер; file://, отдельный Live Server и localhost не подходят.
+Origin и Host должны совпадать с указанным адресом 127.0.0.1 и выбранным портом.
+fetch использует относительные адреса /api/... и credentials: 'same-origin'.
+Для POST: Content-Type: application/json и JSON.stringify(данные).
+Origin браузер добавит сам. Браузер также сам хранит и отправляет cookie; JS его не читает.
+Сервер отклоняет POST без точного Origin, запросы с неизвестными полями и слишком большой JSON.
+Нет CORS и обращений к облаку. Ограничения длины сервер считает в символах Python;
+для этой практики используем обычный русский текст без составных emoji.
+
+Публичный GET /api/health → 200 {"ok":true,"mode":"local-training"}
+POST /api/login {"login":"client-a","password":"ВВОДИТСЯ_В_ФОРМЕ"}
+  → 200 {"user":{"id":1,"label":"Клиент А","role":"client"}} + cookie HttpOnly.
+  Неверные данные → 401. После 12 попыток входа с одного адреса за минуту → 429.
+GET /api/me → 200 {"user":{id,label,role}} или 401.
+POST /api/logout {} → 200 {"ok":true}; сеанс удаляется, cookie очищается.
+
+Все остальные API ниже требуют вход.
+GET /api/requests → 200 {"requests":[{id,title,status,created_at,updated_at,owner_label}]}
+  Сервер сам ограничивает список по сеансу. Любые клиентские фильтры — после этого.
+POST /api/requests {"title":"Тема заявки","body":"Подробное учебное описание"}
+  Только клиент. → 201 {"id":3}. user_id, role, status передавать нельзя.
+GET /api/requests/3 → 200 {"request":{id,user_id,title,body,status,created_at,updated_at,owner_label},
+  "messages":[{id,text,created_at,author_label,author_role}],
+  "history":[{status,created_at,actor_label}]}
+  Чужая и отсутствующая заявка → одинаковый 404 без данных.
+POST /api/requests/3/messages {"text":"Учебное уточнение"}
+  Владелец или оператор, только до done. → 201 {"id":1}.
+POST /api/requests/3/status {"status":"in_progress"}
+  Только оператор. → 200 {"ok":true}. Неподходящий переход → 409.
+
+Статусы: new = «Новая», in_progress = «В работе», done = «Готово».
+Время: Unix timestamp, секунды. Для экрана: new Date(value*1000).toLocaleString('ru-RU').
+Ошибка: {"error":"Понятный текст","field":"title"}. field необязателен.
+Коды: 400 ошибка данных; 401 нужен вход; 403 действие запрещено; 404 недоступная запись;
+409 действие не подходит состоянию; 413 слишком большой запрос; 415 неверный Content-Type;
+429 много попыток входа; 500 сервер не смог обработать запрос.
+Клиент не должен считать любой HTTP-ответ успешным: проверяйте response.ok.

@@ -1,0 +1,117 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ef;color:#202c29;font:17px/1.5 "Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button,a,input,textarea,select{touch-action:manipulation}
+button{cursor:pointer;border:1px solid #a7b4ae;padding:10px 17px;border-radius:9px;background:white;color:#243d34}
+button:hover{background:#e2eee7}
+button:disabled{opacity:.6;cursor:wait}
+.primary{background:#255c46;color:white;border-color:#255c46}
+.primary:hover{background:#173e2e}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #cc602f;outline-offset:3px}
+[hidden]{display:none!important}
+.training{text-align:center;background:#e8ede4;color:#38533d;padding:8px 16px;font-size:13px}
+header{display:flex;align-items:center;gap:25px;border-bottom:1px solid #d8dfd8;padding:22px max(24px,calc((100vw - 1240px)/2))}
+.brand{text-decoration:none;font-weight:800;font-size:27px;color:#244736;letter-spacing:-1px;margin-right:auto}
+.brand span{display:block;letter-spacing:0;font-size:12px;font-weight:400;color:#4e6258}
+main{max-width:1240px;margin:auto;padding:32px 24px 70px}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em}
+h1{font-size:45px;margin:12px 0 28px}
+h2{font-size:25px;margin:0 0 20px}
+h3{font-size:20px;margin:28px 0 17px}
+.login{max-width:820px;margin:35px auto}
+.login h1{font-size:62px}
+.login>p{max-width:650px;color:#536159}
+.login form{max-width:480px;background:#fff;padding:30px;border:1px solid #dde1d8;border-radius:16px;margin-top:32px}
+label{display:block;font-size:14px;font-weight:650;margin:14px 0 7px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #a7b4ae;background:#fff;border-radius:7px;color:#203b30}
+textarea{resize:vertical}
+form button{margin-top:16px}
+.hint{display:block;color:#4f6359;font-size:13px;line-height:1.5;margin:9px 0}
+.error{color:#9e2424;font-size:14px;margin:6px 0;white-space:pre-wrap}
+.error:empty{display:none}
+.kicker{font-size:12px!important;font-weight:650;letter-spacing:.12em;color:#556e5c!important}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.heading h1{margin-bottom:26px}
+.heading h2{margin:0;overflow-wrap:anywhere}
+.workspace{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px}
+.panel{background:#fff;border:1px solid #d7ded5;border-radius:13px;padding:27px;margin-bottom:24px}
+aside{min-width:0}
+#request-list{display:grid;gap:12px}
+.request-item{width:100%;text-align:left;display:grid;gap:12px;padding:18px;background:white;overflow-wrap:anywhere}
+.request-item[aria-current=true]{border:2px solid #2e6449;background:#ecf3eb}
+.request-item small{color:#4e6157;font-size:12px}
+.badge{background:#e5ede3;color:#2c503b;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:650;display:inline-block;width:fit-content;white-space:nowrap}
+.badge[data-status=done]{background:#e3e6e7;color:#384b50}
+.badge[data-status=in_progress]{background:#f6ead0;color:#6d4c0c}
+.user-text,.message p{white-space:pre-wrap;overflow-wrap:anywhere}
+.message{background:#f2f5ef;border-left:3px solid #74917c;padding:14px 17px;margin:12px 0}
+.message p{margin:8px 0}
+.message small{font-size:12px;color:#506459}
+#history{padding-left:24px;font-size:14px;color:#455d50}
+#notice{color:#315e41;white-space:pre-wrap}
+#notice[data-error=true]{color:#9e2424}
+#notice:not(:empty){padding:14px 0 22px}
+footer{text-align:center;font-size:13px;color:#52695d;padding:25px;border-top:1px solid #dce3da}
+#identity{font-size:14px}
+@media(max-width:750px){header{padding:16px;gap:12px;flex-wrap:wrap}
+main{padding:22px 16px 50px}
+.login{margin:15px auto}
+.login h1{font-size:40px}
+.login form,.panel{padding:20px}
+.workspace{grid-template-columns:1fr}
+h1{font-size:36px}
+.request-item{padding:14px}
+.heading{gap:12px}
+#identity{font-size:12px}
+.brand span{max-width:150px}
+.panel{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}
+}
+
+/* ===== Клиентский портал: вход, регистрация, код, панель оператора ===== */
+#notice:not(:empty){margin:0 0 18px;padding:10px 14px;border-radius:10px;background:#e8ede4}
+#notice[data-error=true]{background:#f8e4e4;color:#8d1f1f}
+.lead{max-width:640px;color:#536159;font-size:18px;margin:0 0 8px;overflow-wrap:anywhere}
+.auth-card{max-width:540px;background:#fff;border:1px solid #dde1d8;border-radius:16px;padding:26px;margin-top:26px}
+.tabs{display:flex;gap:8px;margin:0 0 18px;border-bottom:1px solid #e2e6dd;padding-bottom:12px}
+.tab{background:transparent;border:1px solid transparent;padding:8px 15px;font-weight:650;border-radius:9px}
+.tab[aria-selected=true],.tab.is-active{background:#e6efe8;border-color:#bfcfc4;color:#173e2e}
+.tab:hover{background:#eef4ef}
+.link{background:none;border:none;padding:0;color:#255c46;text-decoration:underline;text-underline-offset:2px;font-weight:650;border-radius:4px}
+.link:hover{background:none;color:#0f2c20}
+.switch{margin:16px 0 0;font-size:15px;color:#4f6359}
+.switch .hint{display:block;margin:6px 0 0}
+.heading{align-items:flex-start}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.table-wrap{overflow-x:auto}
+.users-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
+.users-table caption{text-align:left;margin-bottom:8px}
+.users-table th,.users-table td{text-align:left;padding:9px 10px;border-bottom:1px solid #e2e6dd;vertical-align:middle}
+.users-table th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#4f6359}
+.users-table select{min-width:130px;padding:7px 9px}
+.row-actions{display:flex;flex-wrap:wrap;gap:6px}
+.row-actions button{padding:7px 11px;font-size:14px}
+#detail-body,#messages p,.users-table td,#history li{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:820px){.workspace{display:block}
+.workspace aside{margin-bottom:22px}
+}
+@media(max-width:520px){header{padding:16px 18px}
+main{padding:22px 16px 60px}
+h1{font-size:28px}
+.auth-card{padding:16px;border-radius:13px}
+.tabs{flex-wrap:wrap}
+.tab{flex:1}
+.heading{flex-direction:column;align-items:stretch}
+.actions{width:100%}
+.actions button{flex:1}
+.users-table{font-size:14px}
+.users-table th,.users-table td{padding:8px 6px}
+.users-table select{min-width:110px}
+}
+
+/* Улучшения доступности и устойчивости на узком экране */
+.detail-column{min-width:0}
+.error,#notice{overflow-wrap:anywhere}
+#retry-check{margin-top:14px}
+#dash-title:focus,#detail-title:focus{outline:3px solid #cc602f;outline-offset:4px;border-radius:4px}
